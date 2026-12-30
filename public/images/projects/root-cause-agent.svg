@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="surf" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1D1D21"/>
+      <stop offset="100%" stop-color="#0E0E10"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#FFFFFF" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#surf)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2">
+    <path d="M36 56V36H56M744 36H764V56M36 444V464H56M744 464H764V444"/>
+  </g>
+  <!-- Circuit bus line -->
+  <line x1="226" y1="208" x2="322" y2="208" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="6 6"/>
+  <line x1="478" y1="208" x2="574" y2="208" stroke="#FAFAFA" stroke-width="3.5"/>
+  <!-- Node 1: Failed CI -->
+  <rect x="76" y="146" width="150" height="124" rx="22" fill="#141417" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+  <circle cx="151" cy="194" r="22" fill="#1C1C20" stroke="#A1A1AA" stroke-width="2.5"/>
+  <path d="M143 186L159 202M159 186L143 202" stroke="#E4E4E7" stroke-width="3" stroke-linecap="round"/>
+  <text x="151" y="246" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="1">CI FAIL</text>
+  <!-- Node 2: Central RCA Agent (high-contrast white focus) -->
+  <rect x="322" y="132" width="156" height="152" rx="24" fill="#FAFAFA"/>
+  <circle cx="400" cy="192" r="26" fill="#111113"/>
+  <circle cx="400" cy="192" r="8" fill="#FAFAFA"/>
+  <circle cx="400" cy="192" r="17" stroke="#FAFAFA" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 4"/>
+  <text x="400" y="246" text-anchor="middle" fill="#111113" font-family="JetBrains Mono, monospace" font-weight="600" font-size="15" letter-spacing="0.8">RCA AGENT</text>
+  <text x="400" y="266" text-anchor="middle" fill="#52525B" font-family="JetBrains Mono, monospace" font-size="11">MEMORY BOOST</text>
+  <!-- Node 3: Auto-Fix MR -->
+  <rect x="574" y="146" width="150" height="124" rx="22" fill="#141417" stroke="#FAFAFA" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="649" cy="194" r="22" fill="#FAFAFA"/>
+  <path d="M640 194L646 200L659 187" stroke="#111113" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="649" y="246" text-anchor="middle" fill="#FAFAFA" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="0.8">AUTO-FIX</text>
+  <!-- Monochrome terminal strip -->
+  <rect x="76" y="330" width="648" height="90" rx="16" fill="#0B0B0D" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <text x="104" y="366" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="15">$ classify_failure --source gitlab-ci --memory failures.json</text>
+  <text x="104" y="396" fill="#FAFAFA" font-family="JetBrains Mono, monospace" font-size="15">→ root_cause: dependency_mismatch · confidence: HIGH · patch committed</text>
+</svg>

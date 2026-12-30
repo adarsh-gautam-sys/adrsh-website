@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="surf" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1D1D21"/>
+      <stop offset="100%" stop-color="#0E0E10"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#FFFFFF" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#surf)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <!-- Precision corner ticks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2">
+    <path d="M36 56V36H56M744 36H764V56M36 444V464H56M744 464H764V444"/>
+  </g>
+  <!-- Nothing-style circular dot-matrix contribution lattice -->
+  <g>
+    <circle cx="92" cy="96" r="10" fill="#FFFFFF" fill-opacity="0.22"/>
+    <circle cx="124" cy="96" r="10" fill="#FFFFFF" fill-opacity="0.55"/>
+    <circle cx="156" cy="96" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+    <circle cx="188" cy="96" r="10" fill="#FFFFFF" fill-opacity="0.4"/>
+    <circle cx="220" cy="96" r="10" fill="#FFFFFF" fill-opacity="1"/>
+    <circle cx="252" cy="96" r="10" fill="#FFFFFF" fill-opacity="0.65"/>
+    <circle cx="284" cy="96" r="10" fill="#FFFFFF" fill-opacity="0.2"/>
+
+    <circle cx="92" cy="128" r="10" fill="#FFFFFF" fill-opacity="0.65"/>
+    <circle cx="124" cy="128" r="10" fill="#FFFFFF" fill-opacity="1"/>
+    <circle cx="156" cy="128" r="10" fill="#FFFFFF" fill-opacity="0.7"/>
+    <circle cx="188" cy="128" r="10" fill="#FFFFFF" fill-opacity="0.22"/>
+    <circle cx="220" cy="128" r="10" fill="#FFFFFF" fill-opacity="0.85"/>
+    <circle cx="252" cy="128" r="10" fill="#FFFFFF" fill-opacity="1"/>
+    <circle cx="284" cy="128" r="10" fill="#FFFFFF" fill-opacity="0.55"/>
+
+    <circle cx="92" cy="160" r="10" fill="#FFFFFF" fill-opacity="0.42"/>
+    <circle cx="124" cy="160" r="10" fill="#FFFFFF" fill-opacity="0.75"/>
+    <circle cx="156" cy="160" r="10" fill="#FFFFFF" fill-opacity="1"/>
+    <circle cx="188" cy="160" r="10" fill="#FFFFFF" fill-opacity="0.85"/>
+    <circle cx="220" cy="160" r="10" fill="#FFFFFF" fill-opacity="0.55"/>
+    <circle cx="252" cy="160" r="10" fill="#FFFFFF" fill-opacity="0.35"/>
+    <circle cx="284" cy="160" r="10" fill="#FFFFFF" fill-opacity="0.9"/>
+  </g>
+  <!-- Stark Typographic Metric -->
+  <text x="80" y="302" fill="#FAFAFA" font-family="Inter, sans-serif" font-weight="700" font-size="96" letter-spacing="-4">241</text>
+  <text x="84" y="346" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-weight="500" font-size="19" letter-spacing="1.8">MERGED PULL REQUESTS</text>
+  <text x="84" y="382" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="15">893 CONTRIBUTIONS · 8 REPOS · GSSoC '26</text>
+  <!-- Right: Minimal monochrome branch/merge glyph -->
+  <g stroke-width="6" stroke-linecap="round">
+    <line x1="556" y1="96" x2="556" y2="404" stroke="#FFFFFF" stroke-opacity="0.35"/>
+    <path d="M556 156 C638 156, 672 204, 672 250 C672 296, 638 344, 556 344" stroke="#FAFAFA" stroke-dasharray="1 0"/>
+    <circle cx="556" cy="116" r="16" fill="#111113" stroke="#FAFAFA" stroke-width="5"/>
+    <circle cx="556" cy="250" r="16" fill="#27272A" stroke="#A1A1AA" stroke-width="5"/>
+    <circle cx="672" cy="250" r="18" fill="#FAFAFA" stroke="#111113" stroke-width="4"/>
+    <circle cx="556" cy="384" r="16" fill="#111113" stroke="#FAFAFA" stroke-width="5"/>
+  </g>
+</svg>

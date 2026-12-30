@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="908" viewBox="0 0 840 908" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <title>Adarsh Gautam, ASCII portrait</title>
+  <style>
+    /* The full portrait is the fallback. Only the cover and cursor move. */
+    #printer { display: none }
+    @media (prefers-reduced-motion: no-preference) {
+      #cursor { animation: blink 1s step-end infinite }
+      @keyframes blink { 50% { opacity: 0 } }
+      @supports (clip-path: inset(0)) {
+        #printer { display: inline; clip-path: inset(19px 4px 94px) }
+        /* 53 rows × 80 ms, followed by two passes' worth of reading time. */
+        #feed { animation: feed 12.72s infinite }
+        @keyframes feed {
+          0% { transform: translateY(0); animation-timing-function: steps(53, end) }
+          33.333333%, 100% { transform: translateY(795px) }
+        }
+        #line { transform-origin: 836px 0; animation: type 80ms linear infinite }
+        @keyframes type { to { transform: scaleX(0) } }
+        #head { animation: sweep 80ms linear infinite }
+        @keyframes sweep { to { transform: translateX(832px) } }
+      }
+    }
+  </style>
+  <rect x="2" y="2" width="836" height="904" rx="36" fill="#0d1117" stroke="#30363d" stroke-width="4"/>
+  <g fill="#d5dce4" font-size="12.9">
+    <text x="20" y="31" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                                                                                    </text>
+    <text x="20" y="46" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                             ::-=+=:   `                                            </text>
+    <text x="20" y="61" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                     :-===-=+ccs#sssssc*==--                                        </text>
+    <text x="20" y="76" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                  :-+**++*ccsss######scc**s#sc--=-:  ` :                            </text>
+    <text x="20" y="91" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                -=+c*++*ccccs####ssscccss#ss*cc*ss++*+=-                            </text>
+    <text x="20" y="106" xml:space="preserve" textLength="800" lengthAdjust="spacing">                              -*++cc=+**ccs###sc***cssscc***c##%#c**cscc*+-                         </text>
+    <text x="20" y="121" xml:space="preserve" textLength="800" lengthAdjust="spacing">                            :=c*+sc++*ccs##sc*++cssssc*++*s#%%#cccsssss#sc+-                        </text>
+    <text x="20" y="136" xml:space="preserve" textLength="800" lengthAdjust="spacing">                            +c**sscc**s%%#sc**csssc*+=+*s#%%#scccssss####s*+-                       </text>
+    <text x="20" y="151" xml:space="preserve" textLength="800" lengthAdjust="spacing">                           =*c*s#ss**#%#sccss##ssc++++c##%#ssc**ccs#%#####c*:                       </text>
+    <text x="20" y="166" xml:space="preserve" textLength="800" lengthAdjust="spacing">                          :+sc#%#s*c%%#######sssc**cs#%%###sc*cs######%###c+-:                      </text>
+    <text x="20" y="181" xml:space="preserve" textLength="800" lengthAdjust="spacing">                           =c#%%ss#%%%%##%%##ss###%%%%####sss###sss########sc*-                     </text>
+    <text x="20" y="196" xml:space="preserve" textLength="800" lengthAdjust="spacing">                         :+s##sc*sccscsccsccc***cs###########s###ssssss##%#ss*-                     </text>
+    <text x="20" y="211" xml:space="preserve" textLength="800" lengthAdjust="spacing">                         *#%%#*--=-==------:::::-=+*csss###sssssssssss######c+                      </text>
+    <text x="20" y="226" xml:space="preserve" textLength="800" lengthAdjust="spacing">                        +cs%%s=:: :::::          :-=+***cccssccscccc####%%%#*c-                     </text>
+    <text x="20" y="241" xml:space="preserve" textLength="800" lengthAdjust="spacing">                       csc###c=                      -=+++++******ccs#%%%%#s*c*-                    </text>
+    <text x="20" y="256" xml:space="preserve" textLength="800" lengthAdjust="spacing">                      :sscs#sc=:                          ::`:::--==+*%%%##s-:                      </text>
+    <text x="20" y="271" xml:space="preserve" textLength="800" lengthAdjust="spacing">                       *#sss#s=   `                                :-+#%##c-                        </text>
+    <text x="20" y="286" xml:space="preserve" textLength="800" lengthAdjust="spacing">                        *#ss%#=:-+*****+*++==-::     :  :----==--==::=s%%s:                         </text>
+    <text x="20" y="301" xml:space="preserve" textLength="800" lengthAdjust="spacing">                         +##%%++cccss###%%%%%#s*=:::+*c##%%%%%%####c=+#%c-                          </text>
+    <text x="20" y="316" xml:space="preserve" textLength="800" lengthAdjust="spacing">                          =#%%*=-==-:::-=-:+=css*==*c##sc**=--=****c*+%s                            </text>
+    <text x="20" y="331" xml:space="preserve" textLength="800" lengthAdjust="spacing">                         --=##c  -=++*ccsc**+++*s++c#sccc+-=**sc**+=:=c#+                           </text>
+    <text x="20" y="346" xml:space="preserve" textLength="800" lengthAdjust="spacing">                         -=:c#+ `=*c*+#%#++++=*cs=-+#s+cc*::css-+sc+-+cc=                           </text>
+    <text x="20" y="361" xml:space="preserve" textLength="800" lengthAdjust="spacing">                         -- :s+ :-:=++***++-:=##= `=c##c==+::=+**+==:=c+                            </text>
+    <text x="20" y="376" xml:space="preserve" textLength="800" lengthAdjust="spacing">                         -=`=c+-   ::   :-::-=s+    +s#*-:--  `:--:::*c=                            </text>
+    <text x="20" y="391" xml:space="preserve" textLength="800" lengthAdjust="spacing">                          -:=+-=   :      ::+#+     `+ss=:        `:+s*-                            </text>
+    <text x="20" y="406" xml:space="preserve" textLength="800" lengthAdjust="spacing">                          -==+= --:-::::--=*s=        +ss*++========:++:                            </text>
+    <text x="20" y="421" xml:space="preserve" textLength="800" lengthAdjust="spacing">                           ---=            -+:         ++:    `:::-:-*-                             </text>
+    <text x="20" y="436" xml:space="preserve" textLength="800" lengthAdjust="spacing">                            ===::::        ::          -:=:      :--+=                              </text>
+    <text x="20" y="451" xml:space="preserve" textLength="800" lengthAdjust="spacing">                             --::-:::        :---:   :+c*+-     :-=::                               </text>
+    <text x="20" y="466" xml:space="preserve" textLength="800" lengthAdjust="spacing">                              :----:::` :   :=++=-+=*sc*=:::`  :-==:                                </text>
+    <text x="20" y="481" xml:space="preserve" textLength="800" lengthAdjust="spacing">                               ==--::-:-:`::-==**ccc##scsc*+=---++=:                                </text>
+    <text x="20" y="496" xml:space="preserve" textLength="800" lengthAdjust="spacing">                               =+=-:::-=*sss#####s+**#%#%%@%#+-====                                 </text>
+    <text x="20" y="511" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                **=-:--+#%%####c*+++*ccs#sssc=-==*=                                 </text>
+    <text x="20" y="526" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                -c+=---===--=+=---=+++=+++=--==+c*                                  </text>
+    <text x="20" y="541" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                 =c*+===-   : :::===---==-:=+++c*                                   </text>
+    <text x="20" y="556" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                  =c*+++=-  :::-++=*+=++=--=**c*                                    </text>
+    <text x="20" y="571" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                   -cc**+-:::       :-::--=*css=                                    </text>
+    <text x="20" y="586" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                  =:-cssc+=:         :  :=*s##*+*:                                  </text>
+    <text x="20" y="601" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                  c::=c%%#s*==-::    :+++c#%#c++#*                                  </text>
+    <text x="20" y="616" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                  c+::-+s%%%##ssc+==+cs#%%%#c*+*##: `                               </text>
+    <text x="20" y="631" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                  cs=:::-=c#%@%%%%%%%%%%%#c****c#s:  `                              </text>
+    <text x="20" y="646" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                  -#c=-::::-=+***c*+*cccc*+++**c#+                                  </text>
+    <text x="20" y="661" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                   *#c+-:::::::::--==++*+==+**c#s:          ::                      </text>
+    <text x="20" y="676" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                   :s#c+=::  :::::--==++=-=***#s:   ::                              </text>
+    <text x="20" y="691" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                    -ssc*=-:    ``::--==-=***sc:    `:                              </text>
+    <text x="20" y="706" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                     :s#sc*=::::::--===-=*cc#c                                      </text>
+    <text x="20" y="721" xml:space="preserve" textLength="800" lengthAdjust="spacing">    ::                          `==-:  +cscc+=---=-=====+css+  :-=-:                         ::     </text>
+    <text x="20" y="736" xml:space="preserve" textLength="800" lengthAdjust="spacing">::::                           -+==-:    -cs*+=-==--===*ss+:  ---==+=                          :::: </text>
+    <text x="20" y="751" xml:space="preserve" textLength="800" lengthAdjust="spacing">:                            -==::::::     +c*====---=+*=   --::----==-                        `::::</text>
+    <text x="20" y="766" xml:space="preserve" textLength="800" lengthAdjust="spacing">                            ::       `      =**=====+-   ::-:``      :--:                       ::  </text>
+    <text x="20" y="781" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                              +*++*c-   :`                                          </text>
+    <text x="20" y="796" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                               -+*c-                                                </text>
+    <text x="20" y="811" xml:space="preserve" textLength="800" lengthAdjust="spacing">                                                 +-                                                 </text>
+  </g>
+  <g id="printer" display="none" fill="#0d1117">
+    <g id="feed">
+      <rect x="4" y="34" width="832" height="795"/>
+      <rect id="line" x="4" y="19" width="832" height="15"/>
+      <rect id="head" x="4" y="19" width="9" height="15" fill="#5eead4"/>
+    </g>
+  </g>
+  <path d="M2 821H838" stroke="#30363d" stroke-width="3"/>
+  <text x="40" y="878" font-size="40" fill="#d5dce4"><tspan fill="#5eead4">~ $</tspan> whoami</text>
+  <rect id="cursor" x="303" y="844" width="21" height="41" fill="#5eead4"/>
+</svg>

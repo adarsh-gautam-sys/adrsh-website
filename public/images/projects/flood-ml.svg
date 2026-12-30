@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="surf" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1D1D21"/>
+      <stop offset="100%" stop-color="#0E0E10"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#FFFFFF" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#surf)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2">
+    <path d="M36 56V36H56M744 36H764V56M36 444V464H56M744 464H764V444"/>
+  </g>
+  <!-- 3km x 3km spatial block grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.2">
+    <path d="M100 0V500M200 0V500M300 0V500M400 0V500M500 0V500M600 0V500M700 0V500"/>
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800"/>
+  </g>
+  <!-- Strictly held-out test spatial blocks (stark monochrome hatched / dotted) -->
+  <rect x="200" y="100" width="100" height="100" fill="#FFFFFF" fill-opacity="0.10" stroke="#FAFAFA" stroke-opacity="0.7" stroke-width="2"/>
+  <rect x="500" y="100" width="100" height="100" fill="#FFFFFF" fill-opacity="0.14" stroke="#FAFAFA" stroke-opacity="0.85" stroke-width="2"/>
+  <rect x="600" y="200" width="100" height="100" fill="#FFFFFF" fill-opacity="0.08" stroke="#A1A1AA" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <!-- Pure monochrome topographic isolines -->
+  <path d="M-20 342 C140 222, 260 402, 430 278 C580 168, 670 302, 820 198" stroke="#FAFAFA" stroke-width="4"/>
+  <path d="M-20 384 C160 270, 290 438, 455 316 C610 204, 690 338, 820 238" stroke="#D4D4D8" stroke-opacity="0.65" stroke-width="2.5"/>
+  <path d="M-20 298 C120 184, 240 356, 405 236 C550 132, 650 262, 820 154" stroke="#A1A1AA" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="8 8"/>
+  <path d="M-20 254 C110 144, 225 310, 380 194 C525 94, 635 222, 820 112" stroke="#71717A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Monochrome KPI card -->
+  <rect x="66" y="344" width="420" height="94" rx="18" fill="#111113" fill-opacity="0.94" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <text x="92" y="392" fill="#FAFAFA" font-family="Inter, sans-serif" font-weight="700" font-size="38" letter-spacing="-1.2">0.9407 ROC-AUC</text>
+  <text x="92" y="422" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="14">30m MACEIÓ · +0.2109 VS AHP-FR · 3×3km BLOCKS</text>
+</svg>

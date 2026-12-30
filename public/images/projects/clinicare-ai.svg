@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <radialGradient id="surf" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1D1D21"/>
+      <stop offset="100%" stop-color="#0E0E10"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#FFFFFF" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#surf)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <!-- Precision corner ticks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2">
+    <path d="M36 56V36H56M744 36H764V56M36 444V464H56M744 464H764V444"/>
+  </g>
+  <!-- Left: Clinical handwriting / neural scan module -->
+  <rect x="76" y="88" width="292" height="324" rx="22" fill="#141417" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+  <!-- Dot-matrix header dots -->
+  <g fill="#FAFAFA" fill-opacity="0.75">
+    <circle cx="110" cy="124" r="4"/><circle cx="126" cy="124" r="4"/><circle cx="142" cy="124" r="4"/>
+    <circle cx="158" cy="124" r="4" fill-opacity="0.25"/><circle cx="174" cy="124" r="4" fill-opacity="0.25"/>
+  </g>
+  <!-- Clinical waveform (stark white) -->
+  <rect x="104" y="160" width="236" height="104" rx="14" fill="#0C0C0E" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <path d="M118 214 C138 176, 156 248, 178 212 C196 180, 214 246, 238 210 C258 178, 280 244, 304 208 C314 194, 320 218, 326 212" stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Dot-matrix feature bars -->
+  <g fill="#FAFAFA">
+    <circle cx="112" cy="306" r="5"/><circle cx="132" cy="306" r="5"/><circle cx="152" cy="306" r="5"/><circle cx="172" cy="306" r="5"/><circle cx="192" cy="306" r="5"/><circle cx="212" cy="306" r="5"/><circle cx="232" cy="306" r="5"/><circle cx="252" cy="306" r="5"/><circle cx="272" cy="306" r="5"/><circle cx="292" cy="306" r="5"/>
+    <circle cx="312" cy="306" r="5" fill-opacity="0.18"/><circle cx="332" cy="306" r="5" fill-opacity="0.18"/>
+
+    <circle cx="112" cy="336" r="5" fill-opacity="0.8"/><circle cx="132" cy="336" r="5" fill-opacity="0.8"/><circle cx="152" cy="336" r="5" fill-opacity="0.8"/><circle cx="172" cy="336" r="5" fill-opacity="0.8"/><circle cx="192" cy="336" r="5" fill-opacity="0.8"/><circle cx="212" cy="336" r="5" fill-opacity="0.8"/><circle cx="232" cy="336" r="5" fill-opacity="0.8"/><circle cx="252" cy="336" r="5" fill-opacity="0.8"/>
+    <circle cx="272" cy="336" r="5" fill-opacity="0.18"/><circle cx="292" cy="336" r="5" fill-opacity="0.18"/><circle cx="312" cy="336" r="5" fill-opacity="0.18"/><circle cx="332" cy="336" r="5" fill-opacity="0.18"/>
+
+    <circle cx="112" cy="366" r="5" fill-opacity="0.55"/><circle cx="132" cy="366" r="5" fill-opacity="0.55"/><circle cx="152" cy="366" r="5" fill-opacity="0.55"/><circle cx="172" cy="366" r="5" fill-opacity="0.55"/><circle cx="192" cy="366" r="5" fill-opacity="0.55"/><circle cx="212" cy="366" r="5" fill-opacity="0.55"/>
+    <circle cx="232" cy="366" r="5" fill-opacity="0.18"/><circle cx="252" cy="366" r="5" fill-opacity="0.18"/><circle cx="272" cy="366" r="5" fill-opacity="0.18"/><circle cx="292" cy="366" r="5" fill-opacity="0.18"/><circle cx="312" cy="366" r="5" fill-opacity="0.18"/><circle cx="332" cy="366" r="5" fill-opacity="0.18"/>
+  </g>
+  <!-- Right: Monochrome precision accuracy ring -->
+  <circle cx="566" cy="242" r="134" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="18" stroke-dasharray="6 10"/>
+  <circle cx="566" cy="242" r="134" stroke="#FAFAFA" stroke-width="14" stroke-linecap="round" stroke-dasharray="732 842" transform="rotate(-90 566 242)"/>
+  <text x="566" y="238" text-anchor="middle" fill="#FAFAFA" font-family="Inter, sans-serif" font-weight="700" font-size="64" letter-spacing="-2.5">87.6%</text>
+  <text x="566" y="278" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-weight="500" font-size="16" letter-spacing="2">OOF ACCURACY</text>
+  <rect x="466" y="324" width="200" height="32" rx="16" fill="#18181B" stroke="#FFFFFF" stroke-opacity="0.22"/>
+  <text x="566" y="345" text-anchor="middle" fill="#E4E4E7" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="0.6">PATENT 202621080973</text>
+</svg>
