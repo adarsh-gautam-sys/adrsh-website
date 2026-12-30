@@ -1,20 +1,11 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Check, Copy, ExternalLink, FileDown, Mail, MapPin } from 'lucide-react';
 import { GitHubGlyph, LinkedInGlyph } from '../icons/DockIcons';
+import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import { PROFILE } from '../../data/profile';
 
 export function ContactWindow() {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = PROFILE.links.email;
-    }
-  };
+  const { copied, copy: handleCopy } = useCopyToClipboard(PROFILE.email, PROFILE.links.email);
 
   return (
     <div className="flex flex-col gap-5">

@@ -12,16 +12,33 @@ export function useDraggable({
   const [isDragging, setIsDragging] = useState(false);
   const dragDistanceRef = useRef(0);
   const posRef = useRef({ x: 0, y: 0 });
+  const dragCleanupRef = useRef(null);
+
+  useEffect(() => () => dragCleanupRef.current?.(), []);
 
   useEffect(() => {
     posRef.current = { x: 0, y: 0 };
     setPos({ x: 0, y: 0 });
   }, [resetKey]);
 
+  useEffect(() => {
+    if (disabled || !clampFn) return;
+    const handleResize = () => {
+      if (posRef.current.x === 0 && posRef.current.y === 0) return;
+      const next = clampFn(posRef.current.x, posRef.current.y);
+      posRef.current = next;
+      setPos(next);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [disabled, clampFn]);
+
   const onPointerDown = useCallback(
     (e) => {
       if (disabled) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+      dragCleanupRef.current?.();
 
       const startX = e.clientX;
       const startY = e.clientY;
@@ -52,13 +69,21 @@ export function useDraggable({
         }
       };
 
-      const handlePointerUp = () => {
-        if (started) setIsDragging(false);
+      const cleanup = () => {
         window.removeEventListener('pointermove', handlePointerMove);
         window.removeEventListener('pointerup', handlePointerUp);
         window.removeEventListener('pointercancel', handlePointerUp);
+        if (dragCleanupRef.current === cleanup) {
+          dragCleanupRef.current = null;
+        }
       };
 
+      const handlePointerUp = () => {
+        if (started) setIsDragging(false);
+        cleanup();
+      };
+
+      dragCleanupRef.current = cleanup;
       window.addEventListener('pointermove', handlePointerMove);
       window.addEventListener('pointerup', handlePointerUp);
       window.addEventListener('pointercancel', handlePointerUp);

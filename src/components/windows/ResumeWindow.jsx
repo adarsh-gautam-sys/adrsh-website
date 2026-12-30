@@ -1,23 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowUpRight, Check, Copy, FileDown } from 'lucide-react';
 import { GitHubGlyph, LinkedInGlyph } from '../icons/DockIcons';
+import { useCopyToClipboard } from '../../hooks/useCopyToClipboard';
 import { PROFILE } from '../../data/profile';
 import { OPEN_SOURCE } from '../../data/openSource';
 import { PROJECTS } from '../../data/projects';
 
 export function ResumeWindow({ onSelectProject, onOpenOpenSource }) {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy: handleCopyEmail } = useCopyToClipboard(PROFILE.email, PROFILE.links.email);
   const flagshipProjects = PROJECTS.filter((p) => p.tier === 'flagship');
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      window.location.href = PROFILE.links.email;
-    }
-  };
+  const repoLabels = OPEN_SOURCE.repositories.map((r) => r.label);
+  const repoSummary =
+    repoLabels.length > 1
+      ? `${repoLabels.slice(0, -1).join(', ')} & ${repoLabels[repoLabels.length - 1]}`
+      : repoLabels[0] || '';
 
   return (
     <div className="flex flex-col gap-5">
@@ -107,9 +103,7 @@ export function ResumeWindow({ onSelectProject, onOpenOpenSource }) {
               <div className="text-sm font-semibold text-[#1d1d1f]">
                 {OPEN_SOURCE.role} — {OPEN_SOURCE.program}
               </div>
-              <div className="text-xs text-[#6e6e73]">
-                EnterpriseRAG-AI, agentapi, story-spark-ai, DevPath, dreamshift &amp; EaseMotion-css
-              </div>
+              <div className="text-xs text-[#6e6e73]">{repoSummary}</div>
             </div>
             <span className="text-xs font-mono text-[#6e6e73]">
               {OPEN_SOURCE.period} · {OPEN_SOURCE.location}
@@ -117,10 +111,10 @@ export function ResumeWindow({ onSelectProject, onOpenOpenSource }) {
           </div>
           <ul className="m-0 pl-4 space-y-1.5 text-xs text-[#3a3a3c] leading-relaxed list-disc">
             <li>
-              Contributed <strong>241 merged PRs</strong> across 5 upstream repositories (893 yearly GitHub contributions), including Bandit/pip-audit/Gitleaks Security CI, out-of-domain RAG anti-hallucination guard, and ML pipeline modularization.
+              Contributed <strong>{OPEN_SOURCE.stats.mergedPRs} merged PRs</strong> across {OPEN_SOURCE.stats.repositories} upstream repositories ({OPEN_SOURCE.stats.yearlyContributions} yearly GitHub contributions), including Bandit/pip-audit/Gitleaks Security CI, out-of-domain RAG anti-hallucination guard, and query audit-log APIs in <code>EnterpriseRAG-AI</code>.
             </li>
             <li>
-              Authored <strong>10 core security &amp; backend PRs</strong> for <code>agentapi</code> (currently under review): patched multi-tenant IDOR in <code>RedisMemory</code> via <code>tenant_id:user_id:conversation_id</code> scoping and resolved singleton session leaks with <code>MemoryFactory</code> FastAPI DI.
+              Modularized the ML story detection pipeline with unit tests, moved streak enforcement server-side, and fixed Socket.IO JWT re-authentication in <code>story-spark-ai</code> alongside merged contributions to <code>dreamshift</code>, <code>DevPath</code>, and <code>EaseMotion-css</code>.
             </li>
           </ul>
         </div>

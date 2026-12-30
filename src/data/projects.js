@@ -20,7 +20,6 @@ export const DESKTOP_CARDS = [
     subtitle: 'Patent · 87.6% OOF',
     anchorX: 14,
     anchorY: 24,
-    thumbnail: '/images/projects/clinicare-ai.svg',
   },
   {
     id: 'open-source',
@@ -29,7 +28,6 @@ export const DESKTOP_CARDS = [
     subtitle: '241 Merged PRs',
     anchorX: 29,
     anchorY: 38,
-    thumbnail: '/images/projects/open-source.svg',
   },
   {
     id: 'pipeline-root-cause-agent',
@@ -39,7 +37,6 @@ export const DESKTOP_CARDS = [
     subtitle: 'Self-Healing CI/CD',
     anchorX: 16,
     anchorY: 56,
-    thumbnail: '/images/projects/root-cause-agent.svg',
   },
   {
     id: 'flood-susceptibility-ml',
@@ -49,7 +46,6 @@ export const DESKTOP_CARDS = [
     subtitle: '0.9407 ROC-AUC',
     anchorX: 31,
     anchorY: 68,
-    thumbnail: '/images/projects/flood-ml.svg',
   },
   {
     id: 'recon-copilot',
@@ -59,7 +55,6 @@ export const DESKTOP_CARDS = [
     subtitle: '100% Verified (300/300)',
     anchorX: 83,
     anchorY: 26,
-    thumbnail: '/images/projects/recon-copilot.svg',
   },
   {
     id: 'all-projects-folder',
@@ -68,7 +63,6 @@ export const DESKTOP_CARDS = [
     subtitle: 'Archive & PromptWars',
     anchorX: 84,
     anchorY: 54,
-    thumbnail: null, // Rendered with bespoke macOS FolderIcon SVG
   },
 ];
 

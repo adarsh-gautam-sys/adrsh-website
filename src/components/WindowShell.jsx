@@ -1,5 +1,9 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { X } from 'lucide-react';
 import { clampWindowOffset } from '../lib/dragMath';
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function WindowShell({
   title,
@@ -15,7 +19,10 @@ export function WindowShell({
   const [isDragging, setIsDragging] = useState(false);
   const windowRef = useRef(null);
   const posRef = useRef({ x: 0, y: 0 });
+  const dragCleanupRef = useRef(null);
   const titleId = useId();
+
+  useEffect(() => () => dragCleanupRef.current?.(), []);
 
   useEffect(() => {
     const previousFocus = document.activeElement;
@@ -26,6 +33,26 @@ export function WindowShell({
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
+        return;
+      }
+
+      if (e.key === 'Tab' && windowRef.current) {
+        const focusables = Array.from(windowRef.current.querySelectorAll(FOCUSABLE_SELECTOR));
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || document.activeElement === windowRef.current) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -38,6 +65,26 @@ export function WindowShell({
       }
     };
   }, [onClose]);
+
+  useEffect(() => {
+    if (isMobile || expanded) return;
+    const handleResize = () => {
+      if (posRef.current.x === 0 && posRef.current.y === 0) return;
+      const rect = windowRef.current?.getBoundingClientRect();
+      const next = clampWindowOffset({
+        x: posRef.current.x,
+        y: posRef.current.y,
+        winW: rect?.width || 760,
+        winH: rect?.height || 580,
+        viewportW: window.innerWidth,
+        viewportH: window.innerHeight,
+      });
+      posRef.current = next;
+      setWinPos(next);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [isMobile, expanded]);
 
   const handleToggleExpand = useCallback(() => {
     if (isMobile) return;
@@ -63,6 +110,7 @@ export function WindowShell({
     const winW = rect?.width || 760;
     const winH = rect?.height || 580;
 
+    dragCleanupRef.current?.();
     setIsDragging(true);
 
     const handleMove = (me) => {
@@ -78,13 +126,21 @@ export function WindowShell({
       setWinPos(next);
     };
 
-    const handleUp = () => {
-      setIsDragging(false);
+    const cleanup = () => {
       window.removeEventListener('pointermove', handleMove);
       window.removeEventListener('pointerup', handleUp);
       window.removeEventListener('pointercancel', handleUp);
+      if (dragCleanupRef.current === cleanup) {
+        dragCleanupRef.current = null;
+      }
     };
 
+    const handleUp = () => {
+      setIsDragging(false);
+      cleanup();
+    };
+
+    dragCleanupRef.current = cleanup;
     window.addEventListener('pointermove', handleMove);
     window.addEventListener('pointerup', handleUp);
     window.addEventListener('pointercancel', handleUp);
@@ -134,42 +190,53 @@ export function WindowShell({
             !isMobile && !expanded ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : ''
           }`}
         >
-          {/* Traffic Light Buttons */}
-          <div className="group/dots flex items-center gap-2 shrink-0">
+          {/* Window Controls: large tap target on mobile, macOS traffic lights on desktop */}
+          {isMobile ? (
             <button
               type="button"
               onPointerDown={stopDotPointer}
               onClick={onClose}
               aria-label="Close window"
-              title="Close (Esc)"
-              className="w-3.5 h-3.5 rounded-full bg-[#ff5f57] border border-black/10 flex items-center justify-center text-[9px] font-bold text-black/60 cursor-pointer"
+              className="w-9 h-9 -ml-2 rounded-full flex items-center justify-center text-[#515154] active:bg-black/8 bg-transparent border-0 cursor-pointer shrink-0"
             >
-              <span className="opacity-0 group-hover/dots:opacity-100 leading-none">×</span>
+              <X className="w-4 h-4" />
             </button>
-            <button
-              type="button"
-              onPointerDown={stopDotPointer}
-              onClick={onClose}
-              aria-label="Minimize window"
-              title="Minimize"
-              className="w-3.5 h-3.5 rounded-full bg-[#febc2e] border border-black/10 flex items-center justify-center text-[9px] font-bold text-black/60 cursor-pointer"
-            >
-              <span className="opacity-0 group-hover/dots:opacity-100 leading-none">−</span>
-            </button>
-            <button
-              type="button"
-              onPointerDown={stopDotPointer}
-              onClick={handleToggleExpand}
-              disabled={isMobile}
-              aria-label={expanded ? 'Restore window size' : 'Expand window'}
-              title={isMobile ? 'Full width on mobile' : expanded ? 'Restore' : 'Expand'}
-              className="w-3.5 h-3.5 rounded-full bg-[#28c840] border border-black/10 flex items-center justify-center text-[8px] font-bold text-black/60 disabled:opacity-45 cursor-pointer disabled:cursor-default"
-            >
-              <span className="opacity-0 group-hover/dots:opacity-100 leading-none">
-                {expanded ? '↙' : '+'}
-              </span>
-            </button>
-          </div>
+          ) : (
+            <div className="group/dots flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onPointerDown={stopDotPointer}
+                onClick={onClose}
+                aria-label="Close window"
+                title="Close (Esc)"
+                className="w-3.5 h-3.5 rounded-full bg-[#ff5f57] border border-black/10 flex items-center justify-center text-[9px] font-bold text-black/60 cursor-pointer"
+              >
+                <span className="opacity-0 group-hover/dots:opacity-100 leading-none">×</span>
+              </button>
+              <button
+                type="button"
+                onPointerDown={stopDotPointer}
+                onClick={onClose}
+                aria-label="Minimize window"
+                title="Minimize"
+                className="w-3.5 h-3.5 rounded-full bg-[#febc2e] border border-black/10 flex items-center justify-center text-[9px] font-bold text-black/60 cursor-pointer"
+              >
+                <span className="opacity-0 group-hover/dots:opacity-100 leading-none">−</span>
+              </button>
+              <button
+                type="button"
+                onPointerDown={stopDotPointer}
+                onClick={handleToggleExpand}
+                aria-label={expanded ? 'Restore window size' : 'Expand window'}
+                title={expanded ? 'Restore' : 'Expand'}
+                className="w-3.5 h-3.5 rounded-full bg-[#28c840] border border-black/10 flex items-center justify-center text-[8px] font-bold text-black/60 cursor-pointer"
+              >
+                <span className="opacity-0 group-hover/dots:opacity-100 leading-none">
+                  {expanded ? '↙' : '+'}
+                </span>
+              </button>
+            </div>
+          )}
 
           <h2
             id={titleId}

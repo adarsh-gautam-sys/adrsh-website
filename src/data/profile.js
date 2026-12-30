@@ -8,9 +8,8 @@ export const PROFILE = {
   location: 'Pune, India',
   timezone: 'Asia/Kolkata',
   email: 'contact.adarshg@gmail.com',
-  availability: 'Open to AI/ML & Systems Engineering Internships',
   resumePdfUrl: '/Adarsh_Gautam_Resume.pdf',
-  wallpaperUrl: '/images/wallpaper.jpg',
+  wallpaperUrl: '/images/wallpaper.webp',
   avatarAsciiUrl: '/images/portrait-ascii.svg',
   githubHandle: 'adarsh-gautam-sys',
   bio: 'AI/ML undergraduate (SIT Pune; Minor at IIT Mandi) and open-source contributor building multimodal ML pipelines, verification-gated agentic systems, and security-hardened AI backends driven by curiosity.',
@@ -35,12 +34,6 @@ export const PROFILE = {
       period: '2025 – 2026',
     },
   ],
-  patent: {
-    number: '202621080973',
-    date: '21 August 2026',
-    title: 'Published Indian Patent Application — Physician Burnout Detection via Multimodal Handwriting & Clinical Document Analysis',
-    url: 'https://www.linkedin.com/posts/siya-thakur_patent-activity-7496949591192305664-AJMR',
-  },
   achievements: [
     {
       title: 'Published Indian Patent Application (202621080973)',
