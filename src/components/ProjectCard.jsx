@@ -50,21 +50,16 @@ export function ProjectCard({
       <button
         type="button"
         onClick={handleClick}
-        className="group flex flex-col items-center gap-2 p-3 rounded-2xl bg-black/35 backdrop-blur-md border border-white/15 active:scale-95 transition-transform text-center cursor-pointer"
+        aria-label={`Open ${card.desktopLabel} — ${card.subtitle || ''}`}
+        className="group flex flex-col items-center justify-center gap-1 py-1 px-1 min-h-[58px] rounded-xl bg-transparent border-0 active:scale-95 transition-transform text-center cursor-pointer"
       >
-        <div className="w-full aspect-[16/10] max-w-[118px] flex items-center justify-center rounded-xl overflow-hidden">
-          <DesktopCardIcon cardId={card.id} className="w-full h-full drop-shadow-md" />
-        </div>
-        <div className="flex flex-col items-center gap-0.5 min-w-0 w-full">
-          <span className="text-[13px] font-medium text-white leading-tight truncate max-w-full desktop-label-shadow">
-            {card.desktopLabel}
-          </span>
-          {card.subtitle && (
-            <span className="text-[10px] font-mono text-white/70 truncate max-w-full">
-              {card.subtitle}
-            </span>
-          )}
-        </div>
+        <DesktopCardIcon
+          cardId={card.id}
+          className="w-[58px] h-[37px] drop-shadow-[0_4px_12px_rgba(0,0,0,0.48)] block shrink-0"
+        />
+        <span className="text-[11px] font-medium tracking-[-0.01em] text-white leading-tight truncate max-w-full desktop-label-shadow">
+          {card.desktopLabel}
+        </span>
       </button>
     );
   }

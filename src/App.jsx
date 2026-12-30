@@ -167,7 +167,7 @@ export function App() {
         className="fixed inset-0 bg-cover bg-no-repeat"
         style={{
           backgroundImage: `url("${PROFILE.wallpaperUrl}")`,
-          backgroundPosition: isMobile ? '64% 12%' : '56% center',
+          backgroundPosition: isMobile ? '58% 12%' : '56% center',
         }}
       />
 
@@ -186,7 +186,7 @@ export function App() {
         aria-hidden="true"
         className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full pointer-events-none z-[1]"
         style={{
-          height: isMobile ? '54%' : '45%',
+          height: isMobile ? '36%' : '45%',
           backdropFilter: 'blur(10px)',
           WebkitBackdropFilter: 'blur(10px)',
           maskImage: 'linear-gradient(to bottom, transparent 0%, black 48%)',
@@ -207,7 +207,7 @@ export function App() {
         aria-label="Adarsh Gautam portfolio desktop"
         className={
           isMobile
-            ? 'relative z-10 h-full overflow-y-auto pt-12 pb-28 px-4 flex flex-col justify-between'
+            ? 'relative z-10 h-full overflow-y-auto pt-12 pb-[86px] px-3 flex flex-col justify-between'
             : 'relative z-10 w-full h-full'
         }
       >
@@ -222,7 +222,7 @@ export function App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 mt-auto">
+            <div className="grid grid-cols-3 gap-x-2 gap-y-2.5 mt-auto">
               {DESKTOP_CARDS.map((card) => (
                 <ProjectCard
                   key={card.id}

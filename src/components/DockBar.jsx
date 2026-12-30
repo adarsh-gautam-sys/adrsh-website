@@ -13,7 +13,7 @@ function DockItem({ label, children, onClick, href, isActive = false }) {
   const [hovered, setHovered] = useState(false);
 
   const iconTile = (
-    <span className="w-10 h-10 sm:w-12 sm:h-12 rounded-[26%] overflow-hidden flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.28)] border border-white/15 transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-translate-y-1">
+    <span className="w-9 h-9 sm:w-12 sm:h-12 rounded-[26%] overflow-hidden flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.28)] border border-white/15 transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-translate-y-1">
       {children}
     </span>
   );
@@ -84,7 +84,7 @@ export function DockBar({ activeModalType, onOpenWindow, links }) {
   return (
     <nav
       aria-label="Portfolio dock"
-      className="fixed bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-20px)] flex items-center gap-2 sm:gap-3.5 px-2.5 pt-2 pb-1 sm:px-3.5 sm:pt-2.5 sm:pb-1.5 rounded-[22px] bg-white/14 border border-white/22 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.32)]"
+      className="fixed bottom-3 sm:bottom-8 left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-20px)] flex items-center gap-2 sm:gap-3.5 px-2.5 pt-1.5 pb-1 sm:px-3.5 sm:pt-2.5 sm:pb-1.5 rounded-[20px] sm:rounded-[22px] bg-white/14 border border-white/22 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.32)]"
     >
       <DockItem
         label="About Me"
@@ -120,7 +120,7 @@ export function DockBar({ activeModalType, onOpenWindow, links }) {
 
       <div
         aria-hidden="true"
-        className="w-px h-8 sm:h-10 bg-white/25 rounded-full mx-0.5 self-center mb-1.5"
+        className="w-px h-7 sm:h-10 bg-white/25 rounded-full mx-0.5 self-center mb-1.5"
       />
 
       <DockItem label="GitHub" href={links.github}>
