@@ -7,6 +7,7 @@ import { MenuBar } from './components/MenuBar';
 import { ProjectCard } from './components/ProjectCard';
 import { DockBar } from './components/DockBar';
 import { WindowShell } from './components/WindowShell';
+import { BootSplash } from './components/BootSplash';
 import { ProjectWindow } from './components/windows/ProjectWindow';
 import { OpenSourceWindow } from './components/windows/OpenSourceWindow';
 import { AboutWindow } from './components/windows/AboutWindow';
@@ -161,6 +162,7 @@ export function App() {
 
   return (
     <div className="relative w-full h-[100dvh] overflow-hidden bg-[#141416]">
+      <BootSplash />
       {/* 1. Monochrome Portrait Background */}
       <div
         aria-hidden="true"
