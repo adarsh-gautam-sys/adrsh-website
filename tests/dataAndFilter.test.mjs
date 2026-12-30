@@ -47,11 +47,14 @@ test('privacy and asset hygiene across all data modules', () => {
   assert.equal(serialized.toLowerCase().includes('career-pilot'), false, 'career-pilot omitted');
 });
 
-test('open source data uses verified PR statuses and links', () => {
+test('open source data uses verified merged PRs and links', () => {
   assert.equal(OPEN_SOURCE.stats.mergedPRs, 241);
+  const sumMerged = OPEN_SOURCE.repositories.reduce((acc, r) => acc + r.mergedCount, 0);
+  assert.equal(sumMerged, OPEN_SOURCE.stats.mergedPRs);
+  assert.equal(OPEN_SOURCE.repositories.length, OPEN_SOURCE.stats.repositories);
   assert.ok(OPEN_SOURCE.featuredPRs.length >= 6);
   for (const pr of OPEN_SOURCE.featuredPRs) {
-    assert.ok(['merged', 'open'].includes(pr.status), `invalid PR status: ${pr.status}`);
+    assert.equal(pr.status, 'merged', `only merged PRs should appear: ${pr.url}`);
     assert.match(pr.url, /^https:\/\/github\.com\/.+\/pull\/\d+$/);
   }
   assert.ok(

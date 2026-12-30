@@ -1,14 +1,8 @@
-import React, { useState } from 'react';
-import { ExternalLink, GitMerge, GitPullRequest, Star } from 'lucide-react';
+import React from 'react';
+import { ExternalLink, GitMerge, Star } from 'lucide-react';
 import { OPEN_SOURCE } from '../../data/openSource';
 
 export function OpenSourceWindow() {
-  const [statusFilter, setStatusFilter] = useState('all');
-
-  const visiblePRs = OPEN_SOURCE.featuredPRs.filter((pr) =>
-    statusFilter === 'all' ? true : pr.status === statusFilter
-  );
-
   return (
     <div className="flex flex-col gap-5">
       {/* Banner */}
@@ -34,10 +28,9 @@ export function OpenSourceWindow() {
       </div>
 
       {/* Stats Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-3 gap-2.5">
         {[
           { label: 'Merged PRs', value: OPEN_SOURCE.stats.mergedPRs },
-          { label: 'Total PRs Authored', value: OPEN_SOURCE.stats.totalPRs },
           { label: 'Yearly Contributions', value: OPEN_SOURCE.stats.yearlyContributions },
           { label: 'Upstream Repos', value: OPEN_SOURCE.stats.repositories },
         ].map((stat) => (
@@ -78,58 +71,23 @@ export function OpenSourceWindow() {
               </div>
               <p className="text-xs text-[#515154] leading-snug m-0">{repo.highlight}</p>
               <div className="flex items-center gap-2 pt-1 text-[11px] font-mono">
-                {repo.mergedCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">
-                    {repo.mergedCount} merged
-                  </span>
-                )}
-                {repo.openCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    {repo.openCount} open
-                  </span>
-                )}
+                <span className="px-2 py-0.5 rounded-full bg-violet-50 text-violet-700 border border-violet-200">
+                  {repo.mergedCount} merged
+                </span>
               </div>
             </a>
           ))}
         </div>
       </section>
 
-      {/* Featured Engineering PRs */}
+      {/* Featured Merged PRs */}
       <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-[#86868b] m-0">
-            Featured Pull Requests (Direct Diffs)
-          </h4>
-          <div className="flex items-center gap-1 bg-[#f5f5f7] p-0.5 rounded-lg border border-[#e5e5ea]">
-            {[
-              { id: 'all', label: `All (${OPEN_SOURCE.featuredPRs.length})` },
-              {
-                id: 'merged',
-                label: `Merged (${OPEN_SOURCE.featuredPRs.filter((p) => p.status === 'merged').length})`,
-              },
-              {
-                id: 'open',
-                label: `Open (${OPEN_SOURCE.featuredPRs.filter((p) => p.status === 'open').length})`,
-              },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStatusFilter(tab.id)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-medium cursor-pointer border-0 transition-colors ${
-                  statusFilter === tab.id
-                    ? 'bg-white text-[#1d1d1f] shadow-xs'
-                    : 'bg-transparent text-[#6e6e73] hover:text-[#1d1d1f]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <h4 className="text-xs font-mono uppercase tracking-wider text-[#86868b] m-0">
+          Featured Merged Pull Requests ({OPEN_SOURCE.featuredPRs.length})
+        </h4>
 
         <div className="flex flex-col gap-2">
-          {visiblePRs.map((pr) => (
+          {OPEN_SOURCE.featuredPRs.map((pr) => (
             <a
               key={`${pr.repo}-${pr.number}`}
               href={pr.url}
@@ -139,17 +97,10 @@ export function OpenSourceWindow() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  {pr.status === 'merged' ? (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-violet-50 text-violet-700 border border-violet-200 shrink-0">
-                      <GitMerge className="w-3 h-3" />
-                      Merged
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                      <GitPullRequest className="w-3 h-3" />
-                      Open PR
-                    </span>
-                  )}
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-violet-50 text-violet-700 border border-violet-200 shrink-0">
+                    <GitMerge className="w-3 h-3" />
+                    Merged
+                  </span>
                   <span className="text-[11px] font-mono text-[#6e6e73] truncate">
                     {pr.repo} #{pr.number}
                   </span>

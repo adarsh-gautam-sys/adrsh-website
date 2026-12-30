@@ -43,7 +43,7 @@
   <!-- Stark Typographic Metric -->
   <text x="80" y="302" fill="#FAFAFA" font-family="Inter, sans-serif" font-weight="700" font-size="96" letter-spacing="-4">241</text>
   <text x="84" y="346" fill="#D4D4D8" font-family="JetBrains Mono, monospace" font-weight="500" font-size="19" letter-spacing="1.8">MERGED PULL REQUESTS</text>
-  <text x="84" y="382" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="15">893 CONTRIBUTIONS · 8 REPOS · GSSoC '26</text>
+  <text x="84" y="382" fill="#71717A" font-family="JetBrains Mono, monospace" font-size="15">893 CONTRIBUTIONS · 5 REPOS · GSSoC '26</text>
   <!-- Right: Minimal monochrome branch/merge glyph -->
   <g stroke-width="6" stroke-linecap="round">
     <line x1="556" y1="96" x2="556" y2="404" stroke="#FFFFFF" stroke-opacity="0.35"/>

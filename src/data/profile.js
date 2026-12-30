@@ -44,7 +44,7 @@ export const PROFILE = {
   achievements: [
     {
       title: 'Published Indian Patent Application (202621080973)',
-      detail: 'Co-inventor on multimodal physician burnout detection system (CliniCare AI), published 21 August 2026.',
+      detail: 'Multimodal physician burnout detection system (CliniCare AI), published 21 August 2026.',
       metric: 'Patent App.',
       url: 'https://www.linkedin.com/posts/siya-thakur_patent-activity-7496949591192305664-AJMR',
     },

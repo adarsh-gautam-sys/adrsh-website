@@ -218,7 +218,7 @@ export function App() {
                 {PROFILE.name}
               </h1>
               <p className="text-xs text-white/85 desktop-label-shadow mt-1 mb-0 leading-snug">
-                AI/ML Engineer · Patent Co-Inventor · 241 Merged OSS PRs
+                AI/ML Engineer · 241 Merged OSS PRs
               </p>
             </div>
 
